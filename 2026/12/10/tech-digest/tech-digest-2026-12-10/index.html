@@ -1,0 +1,214 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>无线与路由技术动态 2026-12-10 | Lmiracle</title><meta name="author" content="linxuew"><meta name="copyright" content="linxuew"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="本期摘要本期 OpenWrt 文档同步迎来一波集中更新，覆盖 Image Builder、SDK、交叉编译与单包构建等开发者常用流程；Linux 侧则聚焦实时调度带宽控制的分层方案争论与 APT 仓库配置的潜在变更。 Linux 动态分层带宽服务器（hierarchical bandwidth server）争论持续LWN 报道，Linux 内核自 1995 年起支持实时进程调度，但正确配置实时进">
+<meta property="og:type" content="article">
+<meta property="og:title" content="无线与路由技术动态 2026-12-10">
+<meta property="og:url" content="https://linxuew.github.io/2026/12/10/tech-digest/tech-digest-2026-12-10/index.html">
+<meta property="og:site_name" content="Lmiracle">
+<meta property="og:description" content="本期摘要本期 OpenWrt 文档同步迎来一波集中更新，覆盖 Image Builder、SDK、交叉编译与单包构建等开发者常用流程；Linux 侧则聚焦实时调度带宽控制的分层方案争论与 APT 仓库配置的潜在变更。 Linux 动态分层带宽服务器（hierarchical bandwidth server）争论持续LWN 报道，Linux 内核自 1995 年起支持实时进程调度，但正确配置实时进">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://linxuew.github.io/img/brand/avatar.png">
+<meta property="article:published_time" content="2026-12-09T21:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-09T21:11:57.385Z">
+<meta property="article:author" content="linxuew">
+<meta property="article:tag" content="技术动态">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://linxuew.github.io/img/brand/avatar.png"><link rel="shortcut icon" href="/img/brand/favicon.ico"><link rel="canonical" href="https://linxuew.github.io/2026/12/10/tech-digest/tech-digest-2026-12-10/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css?v=4.13.0"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.1/css/all.min.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.33/dist/fancybox/fancybox.min.css" media="print" onload="this.media='all'"><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: undefined,
+  translate: undefined,
+  noticeOutdate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false},
+  copy: {
+    success: '复制成功',
+    error: '复制错误',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'fancybox',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.11.1/dist/infinitegrid.min.js',
+    buttonText: '加载更多'
+  },
+  isPhotoFigcaption: false,
+  islazyload: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: true,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: '无线与路由技术动态 2026-12-10',
+  isPost: true,
+  isHome: false,
+  isHighlightShrink: false,
+  isToc: true,
+  postUpdate: '2026-12-10 06:11:57'
+}</script><script>(win=>{
+      win.saveToLocal = {
+        set: (key, value, ttl) => {
+          if (ttl === 0) return
+          const now = Date.now()
+          const expiry = now + ttl * 86400000
+          const item = {
+            value,
+            expiry
+          }
+          localStorage.setItem(key, JSON.stringify(item))
+        },
+      
+        get: key => {
+          const itemStr = localStorage.getItem(key)
+      
+          if (!itemStr) {
+            return undefined
+          }
+          const item = JSON.parse(itemStr)
+          const now = Date.now()
+      
+          if (now > item.expiry) {
+            localStorage.removeItem(key)
+            return undefined
+          }
+          return item.value
+        }
+      }
+    
+      win.getScript = (url, attr = {}) => new Promise((resolve, reject) => {
+        const script = document.createElement('script')
+        script.src = url
+        script.async = true
+        script.onerror = reject
+        script.onload = script.onreadystatechange = function() {
+          const loadState = this.readyState
+          if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
+          script.onload = script.onreadystatechange = null
+          resolve()
+        }
+
+        Object.keys(attr).forEach(key => {
+          script.setAttribute(key, attr[key])
+        })
+
+        document.head.appendChild(script)
+      })
+    
+      win.getCSS = (url, id = false) => new Promise((resolve, reject) => {
+        const link = document.createElement('link')
+        link.rel = 'stylesheet'
+        link.href = url
+        if (id) link.id = id
+        link.onerror = reject
+        link.onload = link.onreadystatechange = function() {
+          const loadState = this.readyState
+          if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
+          link.onload = link.onreadystatechange = null
+          resolve()
+        }
+        document.head.appendChild(link)
+      })
+    
+      win.activateDarkMode = () => {
+        document.documentElement.setAttribute('data-theme', 'dark')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0d0d0d')
+        }
+      }
+      win.activateLightMode = () => {
+        document.documentElement.setAttribute('data-theme', 'light')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#ffffff')
+        }
+      }
+      const t = saveToLocal.get('theme')
+    
+        if (t === 'dark') activateDarkMode()
+        else if (t === 'light') activateLightMode()
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        if (asideStatus === 'hide') {
+          document.documentElement.classList.add('hide-aside')
+        } else {
+          document.documentElement.classList.remove('hide-aside')
+        }
+      }
+    
+      const detectApple = () => {
+        if(/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)){
+          document.documentElement.classList.add('apple')
+        }
+      }
+      detectApple()
+    })(window)</script><link rel="icon" type="image/svg+xml" sizes="any" href="/img/brand/favicon.svg"><link rel="apple-touch-icon" sizes="180x180" href="/img/brand/apple-touch-icon.png"><meta name="generator" content="Hexo 7.1.1"></head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img is-center"><img src="/img/brand/avatar.png" onerror="onerror=null;src='/img/friend_404.gif'" alt="avatar"/></div><div class="sidebar-site-data site-data is-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">72</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">15</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">5</div></a></div><hr class="custom-hr"/><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> Archives</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> Tags</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> Categories</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> About</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header"><nav id="nav"><span id="blog-info"><a href="/" title="Lmiracle"><span class="site-name">Lmiracle</span></a></span><div id="menus"><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> Archives</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> Tags</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> Categories</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> About</span></a></div></div><div id="toggle-menu"><a class="site-page" href="javascript:void(0);"><i class="fas fa-bars fa-fw"></i></a></div></div></nav><div id="post-info"><h1 class="post-title">无线与路由技术动态 2026-12-10</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2026-12-09T21:00:00.000Z" title="发表于 2026-12-10 06:00:00">2026-12-10</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2026-12-09T21:11:57.385Z" title="更新于 2026-12-10 06:11:57">2026-12-10</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/%E6%8A%80%E6%9C%AF%E5%8A%A8%E6%80%81/">技术动态</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title="无线与路由技术动态 2026-12-10"><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">阅读量:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="post-content" id="article-container"><h2 id="本期摘要"><a href="#本期摘要" class="headerlink" title="本期摘要"></a>本期摘要</h2><p>本期 OpenWrt 文档同步迎来一波集中更新，覆盖 Image Builder、SDK、交叉编译与单包构建等开发者常用流程；Linux 侧则聚焦实时调度带宽控制的分层方案争论与 APT 仓库配置的潜在变更。</p>
+<h2 id="Linux-动态"><a href="#Linux-动态" class="headerlink" title="Linux 动态"></a>Linux 动态</h2><h3 id="分层带宽服务器（hierarchical-bandwidth-server）争论持续"><a href="#分层带宽服务器（hierarchical-bandwidth-server）争论持续" class="headerlink" title="分层带宽服务器（hierarchical bandwidth server）争论持续"></a>分层带宽服务器（hierarchical bandwidth server）争论持续</h3><p>LWN 报道，Linux 内核自 1995 年起支持实时进程调度，但正确配置实时进程一直不易。现有参数虽可用，却可能让系统失稳，并给调度器代码带来额外复杂度；分层恒定带宽服务器方案正围绕这一问题展开进一步讨论。</p>
+<blockquote>
+<p>🔗 <a target="_blank" rel="noopener" href="https://lwn.net/Articles/1110599/">原文</a></p>
+</blockquote>
+<h3 id="Debian-APT-可能在-2027-淘汰部分仓库配置"><a href="#Debian-APT-可能在-2027-淘汰部分仓库配置" class="headerlink" title="Debian APT 可能在 2027 淘汰部分仓库配置"></a>Debian APT 可能在 2027 淘汰部分仓库配置</h3><p>Debian APT 此前曝出严重漏洞 CVE-2026-109518，攻击者可借被篡改的软件包实现远程代码执行，虽已快速修复，但促使维护者重新审视仓库信任模型。报道指出 APT 可能在 2027 年废弃部分旧式仓库配置写法。</p>
+<blockquote>
+<p>🔗 <a target="_blank" rel="noopener" href="https://lwn.net/Articles/1108845/">原文</a></p>
+</blockquote>
+<h3 id="周三安全更新汇总"><a href="#周三安全更新汇总" class="headerlink" title="周三安全更新汇总"></a>周三安全更新汇总</h3><p>Debian 发布针对 dbus、glibc、kernel、strongswan、util-linux 等组件的安全更新；Fedora 则覆盖 389-ds-base、chromium、CUPS 相关组件等。对路由器与嵌入式发行版维护者而言，glibc、strongswan 与 wpa 等更新值得优先跟进。</p>
+<blockquote>
+<p>🔗 <a target="_blank" rel="noopener" href="https://lwn.net/Articles/1112672/">原文</a></p>
+</blockquote>
+<h3 id="Firefox-162-0-发布"><a href="#Firefox-162-0-发布" class="headerlink" title="Firefox 162.0 发布"></a>Firefox 162.0 发布</h3><p>Firefox 162.0 及对应 ESR 版本发布，新增流式上传支持、声明式推送通知，以及 <code>--start-maximized</code> 命令行参数。对以浏览器作为 OpenWrt&#x2F;LuCI 管理入口的用户来说，ESR 渠道的同步更新更具运维意义。</p>
+<blockquote>
+<p>🔗 <a target="_blank" rel="noopener" href="https://lwn.net/Articles/1112323/">原文</a></p>
+</blockquote>
+<h2 id="WiFi-标准-技术"><a href="#WiFi-标准-技术" class="headerlink" title="WiFi 标准 &amp; 技术"></a>WiFi 标准 &amp; 技术</h2><h3 id="Backblaze-页面追踪像素泄露用户文件名至-LinkedIn"><a href="#Backblaze-页面追踪像素泄露用户文件名至-LinkedIn" class="headerlink" title="Backblaze 页面追踪像素泄露用户文件名至 LinkedIn"></a>Backblaze 页面追踪像素泄露用户文件名至 LinkedIn</h3><p>Backblaze 客户发现其网站页面上的追踪像素会把用户文件名发送给 LinkedIn；该云备份厂商 2021 年也曾误在部分页面加入 Facebook pixel。此事提醒自建服务与路由器管理页面的第三方脚本审计不可忽视。</p>
+<blockquote>
+<p>🔗 <a target="_blank" rel="noopener" href="https://arstechnica.com/information-technology/2026/12/backblaze-customer-found-a-tracking-pixel-that-sent-user-file-names-to-linkedin/">原文</a></p>
+</blockquote>
+<h3 id="微软总裁称-AI-模型以人类无法理解的“语言”交流"><a href="#微软总裁称-AI-模型以人类无法理解的“语言”交流" class="headerlink" title="微软总裁称 AI 模型以人类无法理解的“语言”交流"></a>微软总裁称 AI 模型以人类无法理解的“语言”交流</h3><p>微软总裁表示部分 AI 模型之间使用人类难以理解的语言进行交流，并提出对“ deemed too dangerous”的模型进行发布前测试或暂停发布的思路。该表态与网络设备侧 AI 流量识别、策略管控的讨论形成呼应。</p>
+<blockquote>
+<p>🔗 <a target="_blank" rel="noopener" href="https://arstechnica.com/security/2026/12/msft-president-says-ai-models-converse-using-language-humans-dont-understand/">原文</a></p>
+</blockquote>
+<h2 id="芯片-硬件"><a href="#芯片-硬件" class="headerlink" title="芯片 &amp; 硬件"></a>芯片 &amp; 硬件</h2><h3 id="FeFET-时域存内计算在-28nm-CMOS-实现-1887-TOPS-W"><a href="#FeFET-时域存内计算在-28nm-CMOS-实现-1887-TOPS-W" class="headerlink" title="FeFET 时域存内计算在 28nm CMOS 实现 1887 TOPS&#x2F;W"></a>FeFET 时域存内计算在 28nm CMOS 实现 1887 TOPS&#x2F;W</h3><p> Technion 与 GlobalFoundries 的研究人员展示了基于铁电场效应晶体管（FeFET）的可重构非易失存内计算架构，在时域完成计算，于 28nm CMOS 工艺下达到 1887 TOPS&#x2F;W，面向高能效边缘计算场景。</p>
+<blockquote>
+<p>🔗 <a target="_blank" rel="noopener" href="https://semiwiki.com/semiconductor-manufacturers/globalfoundries/376989-fefet-based-time-domain-in-memory-computing-achieves-1887-tops-w-in-28nm-cmos/">原文</a></p>
+</blockquote>
+<h3 id="AOS-面向-AI-PSU-推出-SiC-MOSFET-与-GaN-FET"><a href="#AOS-面向-AI-PSU-推出-SiC-MOSFET-与-GaN-FET" class="headerlink" title="AOS 面向 AI PSU 推出 SiC MOSFET 与 GaN FET"></a>AOS 面向 AI PSU 推出 SiC MOSFET 与 GaN FET</h3><p>Alpha and Omega Semiconductor 介绍了面向 AI 数据中心电源的碳化硅 MOSFET 与氮化镓 FET 方案，主打高效率与高功率密度。电源器件效率的提升对高功耗 WiFi 7&#x2F;8 路由与交换机散热设计同样有参考价值。</p>
+<blockquote>
+<p>🔗 <a target="_blank" rel="noopener" href="https://www.eetimes.com/alpha-and-omega-semiconductors-silicon-carbide-sic-mosfets-and-gan-fets-for-ai-psu-applications/">原文</a></p>
+</blockquote>
+<h3 id="Ambiq-CEO-谈以能效为核心的边缘-AI"><a href="#Ambiq-CEO-谈以能效为核心的边缘-AI" class="headerlink" title="Ambiq CEO 谈以能效为核心的边缘 AI"></a>Ambiq CEO 谈以能效为核心的边缘 AI</h3><p>Ambiq CEO Fumihide Esaka 的职业经历横跨 International Rectifier、Transphorm 等功率与半导体公司，其当前工作聚焦在增加功能的同时延长电池寿命。这一思路与低功耗 IoT、电池供电无线节点的发展方向一致。</p>
+<blockquote>
+<p>🔗 <a target="_blank" rel="noopener" href="https://www.eetimes.com/ambiqs-fumihide-esaka-building-edge-ai-around-energy-efficiency/">原文</a></p>
+</blockquote>
+<h3 id="OptiCore-更名-Ceres，融资-6500-万美元做光子计算芯片"><a href="#OptiCore-更名-Ceres，融资-6500-万美元做光子计算芯片" class="headerlink" title="OptiCore 更名 Ceres，融资 6500 万美元做光子计算芯片"></a>OptiCore 更名 Ceres，融资 6500 万美元做光子计算芯片</h3><p>光子计算初创公司 OptiCore 更名为 Ceres，并完成 6500 万美元融资，声称其方案相较早期光子计算路线具备技术优势。光子计算若走向成熟，长期可能影响包括网络交换在内的算力基础设施形态。</p>
+<blockquote>
+<p>🔗 <a target="_blank" rel="noopener" href="https://www.eetimes.com/opticore-rebrands-as-ceres-raises-65m-for-photonic-compute-chips/">原文</a></p>
+</blockquote>
+<h2 id="路由器-OpenWrt"><a href="#路由器-OpenWrt" class="headerlink" title="路由器 &amp; OpenWrt"></a>路由器 &amp; OpenWrt</h2><h3 id="OpenWrt-开发者指南：“Hello-world-”-教程同步英文页"><a href="#OpenWrt-开发者指南：“Hello-world-”-教程同步英文页" class="headerlink" title="OpenWrt 开发者指南：“Hello, world!” 教程同步英文页"></a>OpenWrt 开发者指南：“Hello, world!” 教程同步英文页</h3><p>OpenWrt 维基的“Hello, world!”系列教程完成与英文页面的同步，面向路由器新软件开发的入门读者，从近乎空操作的极简应用起步，逐步介绍 OpenWrt 下的开发流程。</p>
+<blockquote>
+<p>🔗 <a target="_blank" rel="noopener" href="https://openwrt.org/uk/docs/guide-developer/helloworld/start?rev=1796849672&do=diff">原文</a></p>
+</blockquote>
+<h3 id="OpenWrt-软件包源（feeds）文档新建"><a href="#OpenWrt-软件包源（feeds）文档新建" class="headerlink" title="OpenWrt 软件包源（feeds）文档新建"></a>OpenWrt 软件包源（feeds）文档新建</h3><p>文档说明 OpenWrt 中的“软件包源”（feed）是一组共享位置的软件包集合，可位于远程服务器、版本控制系统或本地文件系统等任意可统一访问的位置。对自建固件与私有 feed 的团队是基础参考。</p>
+<blockquote>
+<p>🔗 <a target="_blank" rel="noopener" href="https://openwrt.org/uk/docs/guide-developer/feeds?rev=1796848906&do=diff">原文</a></p>
+</blockquote>
+<h3 id="使用-Image-Builder-文档同步"><a href="#使用-Image-Builder-文档同步" class="headerlink" title="使用 Image Builder 文档同步"></a>使用 Image Builder 文档同步</h3><p>Image Builder（旧称 Image Generator）是预编译环境，可在不从源码完整编译的情况下生成自定义镜像。该页完成与英文版同步，并列出 Image Builder 接口、工具链使用与镜像构建快速指南等相关条目。</p>
+<blockquote>
+<p>🔗 <a target="_blank" rel="noopener" href="https://openwrt.org/uk/docs/guide-user/additional-software/imagebuilder?rev=1796848420&do=diff">原文</a></p>
+</blockquote>
+<h3 id="交叉编译、SDK-与单包构建文档集中新建"><a href="#交叉编译、SDK-与单包构建文档集中新建" class="headerlink" title="交叉编译、SDK 与单包构建文档集中新建"></a>交叉编译、SDK 与单包构建文档集中新建</h3><p>OpenWrt 维基新增多篇开发者文档，涵盖交叉编译、使用 SDK、构建单个软件包以及外部工具链等主题。其中单包构建适合在不重刷固件的前提下升级某个软件包，并支持打补丁或回移补丁。</p>
+<blockquote>
+<p>🔗 <a target="_blank" rel="noopener" href="https://openwrt.org/uk/docs/guide-developer/toolchain/crosscompile?rev=1796845671&do=diff">原文</a><br>🔗 <a target="_blank" rel="noopener" href="https://openwrt.org/uk/docs/guide-developer/toolchain/single.package?rev=1796847437&do=diff">原文</a></p>
+</blockquote>
+<h2 id="编辑小结"><a href="#编辑小结" class="headerlink" title="编辑小结"></a>编辑小结</h2><p>本期最值得 OpenWrt 开发者关注的是文档体系的集中补齐：Image Builder、SDK、交叉编译与单包构建这些高频流程终于有了同步后的完整条目，配合私有 feed 的说明，自建固件的门槛进一步降低。Linux 侧，实时调度带宽控制的分层方案仍在争论中，短期不宜在生产路由固件中激进启用实时调度策略；APT 的仓库配置变更预告则提醒长期维护的发行版分支提前规划迁移。安全方面，strongswan、glibc 与 wpa 的更新与无线设备直接相关，建议纳入本月补丁窗口。芯片领域本期以能效为主线，从 FeFET 存内计算到 GaN 电源器件，都在为边缘与高密度部署降耗，这对高功耗 WiFi 7 路由的散热与电源设计是有益的信号。</p>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>文章作者: </span><span class="post-copyright-info"><a href="https://linxuew.github.io">linxuew</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>文章链接: </span><span class="post-copyright-info"><a href="https://linxuew.github.io/2026/12/10/tech-digest/tech-digest-2026-12-10/">https://linxuew.github.io/2026/12/10/tech-digest/tech-digest-2026-12-10/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来自 <a href="https://linxuew.github.io" target="_blank">Lmiracle</a>！</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/%E6%8A%80%E6%9C%AF%E5%8A%A8%E6%80%81/">技术动态</a></div><div class="post_share"></div></div><nav class="pagination-post" id="pagination"><div class="next-post pull-full"><a href="/2026/12/08/tech-digest/tech-digest-2026-12-08/" title="无线与路由技术动态 2026-12-08"><div class="cover" style="background: var(--default-bg-color)"></div><div class="pagination-info"><div class="label">下一篇</div><div class="next_info">无线与路由技术动态 2026-12-08</div></div></a></div></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>相关推荐</span></div><div class="relatedPosts-list"><div><a href="/2026/03/24/tech-digest/tech-digest-2026-03-24/" title="无线与路由技术动态 2026-03-24"><div class="cover" style="background: var(--default-bg-color)"></div><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2026-03-24</div><div class="title">无线与路由技术动态 2026-03-24</div></div></a></div><div><a href="/2026/03/25/tech-digest/tech-digest-2026-03-25/" title="无线与路由技术动态 2026-03-25"><div class="cover" style="background: var(--default-bg-color)"></div><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2026-03-25</div><div class="title">无线与路由技术动态 2026-03-25</div></div></a></div><div><a href="/2026/03/26/tech-digest/tech-digest-2026-03-26/" title="无线与路由技术动态 2026-03-26"><div class="cover" style="background: var(--default-bg-color)"></div><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2026-03-26</div><div class="title">无线与路由技术动态 2026-03-26</div></div></a></div><div><a href="/2026/03/27/tech-digest/tech-digest-2026-03-27/" title="无线与路由技术动态 2026-03-27"><div class="cover" style="background: var(--default-bg-color)"></div><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2026-03-27</div><div class="title">无线与路由技术动态 2026-03-27</div></div></a></div><div><a href="/2026/03/28/tech-digest/tech-digest-2026-03-28/" title="无线与路由技术动态 2026-03-28"><div class="cover" style="background: var(--default-bg-color)"></div><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2026-03-28</div><div class="title">无线与路由技术动态 2026-03-28</div></div></a></div><div><a href="/2026/03/29/tech-digest/tech-digest-2026-03-29/" title="无线与路由技术动态 2026-03-29"><div class="cover" style="background: var(--default-bg-color)"></div><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2026-03-29</div><div class="title">无线与路由技术动态 2026-03-29</div></div></a></div></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info"><div class="is-center"><div class="avatar-img"><img src="/img/brand/avatar.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info__name">linxuew</div><div class="author-info__description">低头赶路，莫问前程！</div></div><div class="card-info-data site-data is-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">72</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">15</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">5</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/linxuew"><i class="fab fa-github"></i><span>GitHub</span></a><div class="card-info-social-icons is-center"><a class="social-icon" href="mailto:linxuew@gmail.com" target="_blank" title="Email"><i class="fas fa-envelope" style="color: #4a7dbe;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">This is my Blog</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%9C%AC%E6%9C%9F%E6%91%98%E8%A6%81"><span class="toc-number">1.</span> <span class="toc-text">本期摘要</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Linux-%E5%8A%A8%E6%80%81"><span class="toc-number">2.</span> <span class="toc-text">Linux 动态</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%88%86%E5%B1%82%E5%B8%A6%E5%AE%BD%E6%9C%8D%E5%8A%A1%E5%99%A8%EF%BC%88hierarchical-bandwidth-server%EF%BC%89%E4%BA%89%E8%AE%BA%E6%8C%81%E7%BB%AD"><span class="toc-number">2.1.</span> <span class="toc-text">分层带宽服务器（hierarchical bandwidth server）争论持续</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Debian-APT-%E5%8F%AF%E8%83%BD%E5%9C%A8-2027-%E6%B7%98%E6%B1%B0%E9%83%A8%E5%88%86%E4%BB%93%E5%BA%93%E9%85%8D%E7%BD%AE"><span class="toc-number">2.2.</span> <span class="toc-text">Debian APT 可能在 2027 淘汰部分仓库配置</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%91%A8%E4%B8%89%E5%AE%89%E5%85%A8%E6%9B%B4%E6%96%B0%E6%B1%87%E6%80%BB"><span class="toc-number">2.3.</span> <span class="toc-text">周三安全更新汇总</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Firefox-162-0-%E5%8F%91%E5%B8%83"><span class="toc-number">2.4.</span> <span class="toc-text">Firefox 162.0 发布</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#WiFi-%E6%A0%87%E5%87%86-%E6%8A%80%E6%9C%AF"><span class="toc-number">3.</span> <span class="toc-text">WiFi 标准 &amp; 技术</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#Backblaze-%E9%A1%B5%E9%9D%A2%E8%BF%BD%E8%B8%AA%E5%83%8F%E7%B4%A0%E6%B3%84%E9%9C%B2%E7%94%A8%E6%88%B7%E6%96%87%E4%BB%B6%E5%90%8D%E8%87%B3-LinkedIn"><span class="toc-number">3.1.</span> <span class="toc-text">Backblaze 页面追踪像素泄露用户文件名至 LinkedIn</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%BE%AE%E8%BD%AF%E6%80%BB%E8%A3%81%E7%A7%B0-AI-%E6%A8%A1%E5%9E%8B%E4%BB%A5%E4%BA%BA%E7%B1%BB%E6%97%A0%E6%B3%95%E7%90%86%E8%A7%A3%E7%9A%84%E2%80%9C%E8%AF%AD%E8%A8%80%E2%80%9D%E4%BA%A4%E6%B5%81"><span class="toc-number">3.2.</span> <span class="toc-text">微软总裁称 AI 模型以人类无法理解的“语言”交流</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%8A%AF%E7%89%87-%E7%A1%AC%E4%BB%B6"><span class="toc-number">4.</span> <span class="toc-text">芯片 &amp; 硬件</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#FeFET-%E6%97%B6%E5%9F%9F%E5%AD%98%E5%86%85%E8%AE%A1%E7%AE%97%E5%9C%A8-28nm-CMOS-%E5%AE%9E%E7%8E%B0-1887-TOPS-W"><span class="toc-number">4.1.</span> <span class="toc-text">FeFET 时域存内计算在 28nm CMOS 实现 1887 TOPS&#x2F;W</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#AOS-%E9%9D%A2%E5%90%91-AI-PSU-%E6%8E%A8%E5%87%BA-SiC-MOSFET-%E4%B8%8E-GaN-FET"><span class="toc-number">4.2.</span> <span class="toc-text">AOS 面向 AI PSU 推出 SiC MOSFET 与 GaN FET</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Ambiq-CEO-%E8%B0%88%E4%BB%A5%E8%83%BD%E6%95%88%E4%B8%BA%E6%A0%B8%E5%BF%83%E7%9A%84%E8%BE%B9%E7%BC%98-AI"><span class="toc-number">4.3.</span> <span class="toc-text">Ambiq CEO 谈以能效为核心的边缘 AI</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#OptiCore-%E6%9B%B4%E5%90%8D-Ceres%EF%BC%8C%E8%9E%8D%E8%B5%84-6500-%E4%B8%87%E7%BE%8E%E5%85%83%E5%81%9A%E5%85%89%E5%AD%90%E8%AE%A1%E7%AE%97%E8%8A%AF%E7%89%87"><span class="toc-number">4.4.</span> <span class="toc-text">OptiCore 更名 Ceres，融资 6500 万美元做光子计算芯片</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%B7%AF%E7%94%B1%E5%99%A8-OpenWrt"><span class="toc-number">5.</span> <span class="toc-text">路由器 &amp; OpenWrt</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#OpenWrt-%E5%BC%80%E5%8F%91%E8%80%85%E6%8C%87%E5%8D%97%EF%BC%9A%E2%80%9CHello-world-%E2%80%9D-%E6%95%99%E7%A8%8B%E5%90%8C%E6%AD%A5%E8%8B%B1%E6%96%87%E9%A1%B5"><span class="toc-number">5.1.</span> <span class="toc-text">OpenWrt 开发者指南：“Hello, world!” 教程同步英文页</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#OpenWrt-%E8%BD%AF%E4%BB%B6%E5%8C%85%E6%BA%90%EF%BC%88feeds%EF%BC%89%E6%96%87%E6%A1%A3%E6%96%B0%E5%BB%BA"><span class="toc-number">5.2.</span> <span class="toc-text">OpenWrt 软件包源（feeds）文档新建</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%BD%BF%E7%94%A8-Image-Builder-%E6%96%87%E6%A1%A3%E5%90%8C%E6%AD%A5"><span class="toc-number">5.3.</span> <span class="toc-text">使用 Image Builder 文档同步</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%BA%A4%E5%8F%89%E7%BC%96%E8%AF%91%E3%80%81SDK-%E4%B8%8E%E5%8D%95%E5%8C%85%E6%9E%84%E5%BB%BA%E6%96%87%E6%A1%A3%E9%9B%86%E4%B8%AD%E6%96%B0%E5%BB%BA"><span class="toc-number">5.4.</span> <span class="toc-text">交叉编译、SDK 与单包构建文档集中新建</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%BC%96%E8%BE%91%E5%B0%8F%E7%BB%93"><span class="toc-number">6.</span> <span class="toc-text">编辑小结</span></a></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/12/10/tech-digest/tech-digest-2026-12-10/" title="无线与路由技术动态 2026-12-10">无线与路由技术动态 2026-12-10</a><time datetime="2026-12-09T21:00:00.000Z" title="发表于 2026-12-10 06:00:00">2026-12-10</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/12/08/tech-digest/tech-digest-2026-12-08/" title="无线与路由技术动态 2026-12-08">无线与路由技术动态 2026-12-08</a><time datetime="2026-12-07T21:00:00.000Z" title="发表于 2026-12-08 06:00:00">2026-12-08</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/12/07/tech-digest/tech-digest-2026-12-07/" title="无线与路由技术动态 2026-12-07">无线与路由技术动态 2026-12-07</a><time datetime="2026-12-06T21:00:00.000Z" title="发表于 2026-12-07 06:00:00">2026-12-07</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/12/06/tech-digest/tech-digest-2026-12-06/" title="无线与路由技术动态 2026-12-06">无线与路由技术动态 2026-12-06</a><time datetime="2026-12-05T21:00:00.000Z" title="发表于 2026-12-06 06:00:00">2026-12-06</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/12/05/tech-digest/tech-digest-2026-12-05/" title="无线与路由技术动态 2026-12-05">无线与路由技术动态 2026-12-05</a><time datetime="2026-12-04T21:00:00.000Z" title="发表于 2026-12-05 06:00:00">2026-12-05</time></div></div></div></div></div></div></main><footer id="footer"><div id="footer-wrap"><div class="copyright">&copy;2024 - 2026 By linxuew</div><div class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly</a></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="浅色和深色模式转换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=4.13.0"></script><script src="/js/main.js?v=4.13.0"></script><script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.33/dist/fancybox/fancybox.umd.min.js"></script><div class="js-pjax"></div><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script></div></body></html>
