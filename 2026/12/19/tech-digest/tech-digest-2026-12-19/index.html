@@ -1,0 +1,239 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>无线与路由技术动态 2026-12-19 | Lmiracle</title><meta name="author" content="linxuew"><meta name="copyright" content="linxuew"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="本期摘要本期 OpenWrt 社区继续推进 MT7988A 新平台与老设备移植，BlueZ、systemd 等 Linux 基础组件也有新进展；无线侧则聚焦 Wi-Fi 8 商用节奏与 vRAN 的经济性拐点。 Linux 动态BlueZ 2026 年度进展Bastien Nocera 撰文回顾了在 Linux 蓝牙协议栈 BlueZ 上的工作与后续计划，提及项目在旧 .org 域名上的困扰、迁移">
+<meta property="og:type" content="article">
+<meta property="og:title" content="无线与路由技术动态 2026-12-19">
+<meta property="og:url" content="https://linxuew.github.io/2026/12/19/tech-digest/tech-digest-2026-12-19/index.html">
+<meta property="og:site_name" content="Lmiracle">
+<meta property="og:description" content="本期摘要本期 OpenWrt 社区继续推进 MT7988A 新平台与老设备移植，BlueZ、systemd 等 Linux 基础组件也有新进展；无线侧则聚焦 Wi-Fi 8 商用节奏与 vRAN 的经济性拐点。 Linux 动态BlueZ 2026 年度进展Bastien Nocera 撰文回顾了在 Linux 蓝牙协议栈 BlueZ 上的工作与后续计划，提及项目在旧 .org 域名上的困扰、迁移">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://linxuew.github.io/img/brand/avatar.png">
+<meta property="article:published_time" content="2026-12-18T21:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-18T21:11:48.829Z">
+<meta property="article:author" content="linxuew">
+<meta property="article:tag" content="技术动态">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://linxuew.github.io/img/brand/avatar.png"><link rel="shortcut icon" href="/img/brand/favicon.ico"><link rel="canonical" href="https://linxuew.github.io/2026/12/19/tech-digest/tech-digest-2026-12-19/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css?v=4.13.0"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.1/css/all.min.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.33/dist/fancybox/fancybox.min.css" media="print" onload="this.media='all'"><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: undefined,
+  translate: undefined,
+  noticeOutdate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false},
+  copy: {
+    success: '复制成功',
+    error: '复制错误',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'fancybox',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.11.1/dist/infinitegrid.min.js',
+    buttonText: '加载更多'
+  },
+  isPhotoFigcaption: false,
+  islazyload: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: true,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: '无线与路由技术动态 2026-12-19',
+  isPost: true,
+  isHome: false,
+  isHighlightShrink: false,
+  isToc: true,
+  postUpdate: '2026-12-19 06:11:48'
+}</script><script>(win=>{
+      win.saveToLocal = {
+        set: (key, value, ttl) => {
+          if (ttl === 0) return
+          const now = Date.now()
+          const expiry = now + ttl * 86400000
+          const item = {
+            value,
+            expiry
+          }
+          localStorage.setItem(key, JSON.stringify(item))
+        },
+      
+        get: key => {
+          const itemStr = localStorage.getItem(key)
+      
+          if (!itemStr) {
+            return undefined
+          }
+          const item = JSON.parse(itemStr)
+          const now = Date.now()
+      
+          if (now > item.expiry) {
+            localStorage.removeItem(key)
+            return undefined
+          }
+          return item.value
+        }
+      }
+    
+      win.getScript = (url, attr = {}) => new Promise((resolve, reject) => {
+        const script = document.createElement('script')
+        script.src = url
+        script.async = true
+        script.onerror = reject
+        script.onload = script.onreadystatechange = function() {
+          const loadState = this.readyState
+          if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
+          script.onload = script.onreadystatechange = null
+          resolve()
+        }
+
+        Object.keys(attr).forEach(key => {
+          script.setAttribute(key, attr[key])
+        })
+
+        document.head.appendChild(script)
+      })
+    
+      win.getCSS = (url, id = false) => new Promise((resolve, reject) => {
+        const link = document.createElement('link')
+        link.rel = 'stylesheet'
+        link.href = url
+        if (id) link.id = id
+        link.onerror = reject
+        link.onload = link.onreadystatechange = function() {
+          const loadState = this.readyState
+          if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
+          link.onload = link.onreadystatechange = null
+          resolve()
+        }
+        document.head.appendChild(link)
+      })
+    
+      win.activateDarkMode = () => {
+        document.documentElement.setAttribute('data-theme', 'dark')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0d0d0d')
+        }
+      }
+      win.activateLightMode = () => {
+        document.documentElement.setAttribute('data-theme', 'light')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#ffffff')
+        }
+      }
+      const t = saveToLocal.get('theme')
+    
+        if (t === 'dark') activateDarkMode()
+        else if (t === 'light') activateLightMode()
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        if (asideStatus === 'hide') {
+          document.documentElement.classList.add('hide-aside')
+        } else {
+          document.documentElement.classList.remove('hide-aside')
+        }
+      }
+    
+      const detectApple = () => {
+        if(/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)){
+          document.documentElement.classList.add('apple')
+        }
+      }
+      detectApple()
+    })(window)</script><link rel="icon" type="image/svg+xml" sizes="any" href="/img/brand/favicon.svg"><link rel="apple-touch-icon" sizes="180x180" href="/img/brand/apple-touch-icon.png"><meta name="generator" content="Hexo 7.1.1"></head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img is-center"><img src="/img/brand/avatar.png" onerror="onerror=null;src='/img/friend_404.gif'" alt="avatar"/></div><div class="sidebar-site-data site-data is-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">80</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">15</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">5</div></a></div><hr class="custom-hr"/><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> Archives</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> Tags</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> Categories</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> About</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header"><nav id="nav"><span id="blog-info"><a href="/" title="Lmiracle"><span class="site-name">Lmiracle</span></a></span><div id="menus"><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> Archives</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> Tags</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> Categories</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> About</span></a></div></div><div id="toggle-menu"><a class="site-page" href="javascript:void(0);"><i class="fas fa-bars fa-fw"></i></a></div></div></nav><div id="post-info"><h1 class="post-title">无线与路由技术动态 2026-12-19</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2026-12-18T21:00:00.000Z" title="发表于 2026-12-19 06:00:00">2026-12-19</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2026-12-18T21:11:48.829Z" title="更新于 2026-12-19 06:11:48">2026-12-19</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/%E6%8A%80%E6%9C%AF%E5%8A%A8%E6%80%81/">技术动态</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title="无线与路由技术动态 2026-12-19"><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">阅读量:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="post-content" id="article-container"><h2 id="本期摘要"><a href="#本期摘要" class="headerlink" title="本期摘要"></a>本期摘要</h2><p>本期 OpenWrt 社区继续推进 MT7988A 新平台与老设备移植，BlueZ、systemd 等 Linux 基础组件也有新进展；无线侧则聚焦 Wi-Fi 8 商用节奏与 vRAN 的经济性拐点。</p>
+<h2 id="Linux-动态"><a href="#Linux-动态" class="headerlink" title="Linux 动态"></a>Linux 动态</h2><h3 id="BlueZ-2026-年度进展"><a href="#BlueZ-2026-年度进展" class="headerlink" title="BlueZ 2026 年度进展"></a>BlueZ 2026 年度进展</h3><p>Bastien Nocera 撰文回顾了在 Linux 蓝牙协议栈 BlueZ 上的工作与后续计划，提及项目在旧 .org 域名上的困扰、迁移到 Meson 构建系统以及文档改进等内容。</p>
+<blockquote>
+<p>🔗 <a target="_blank" rel="noopener" href="https://lwn.net/Articles/1115151/">原文</a></p>
+</blockquote>
+<h3 id="Systemd-v263-发布"><a href="#Systemd-v263-发布" class="headerlink" title="Systemd v263 发布"></a>Systemd v263 发布</h3><p>Systemd v263 正式发布，新增伪 TTY broker、可通过 UKI profile 限制 systemd-boot 启动菜单项显示，并为 systemd-report 增加新的 metrics provider，同时包含大量特性移除。</p>
+<blockquote>
+<p>🔗 <a target="_blank" rel="noopener" href="https://lwn.net/Articles/1114741/">原文</a></p>
+</blockquote>
+<h3 id="X-Org-Xservers-26-1-0-发布"><a href="#X-Org-Xservers-26-1-0-发布" class="headerlink" title="X.Org Xservers 26.1.0 发布"></a>X.Org Xservers 26.1.0 发布</h3><p>Xwayland 与 Xorg、Xephyr、Xnest、Xvfb、Xwin、Xquartz 等非 Xwayland 服务器同步发布 26.1.0 版本，主要特性包括 DRM platform 相关支持，此前已在 8 月的首个 RC 公告中提及。</p>
+<blockquote>
+<p>🔗 <a target="_blank" rel="noopener" href="https://lwn.net/Articles/1114733/">原文</a></p>
+</blockquote>
+<h3 id="用户命名空间中-FUSE-挂载的隐患"><a href="#用户命名空间中-FUSE-挂载的隐患" class="headerlink" title="用户命名空间中 FUSE 挂载的隐患"></a>用户命名空间中 FUSE 挂载的隐患</h3><p>LWN 探讨用户命名空间下 FUSE 挂载的安全问题。此类漏洞多源于资源并发访问控制不完整导致的 race condition，利用难度高但后果严重。</p>
+<blockquote>
+<p>🔗 <a target="_blank" rel="noopener" href="https://lwn.net/Articles/1112005/">原文</a></p>
+</blockquote>
+<h3 id="Ubuntu-27-04-将默认采用-GCC-16"><a href="#Ubuntu-27-04-将默认采用-GCC-16" class="headerlink" title="Ubuntu 27.04 将默认采用 GCC 16"></a>Ubuntu 27.04 将默认采用 GCC 16</h3><p>Phoronix 报道，Ubuntu 27.04 将把 GCC 16 设为默认编译器。此前 Ubuntu 26.10 仍停留在 GCC 15，未随年度 GCC 节奏更新。</p>
+<blockquote>
+<p>🔗 <a target="_blank" rel="noopener" href="https://www.phoronix.com/news/Ubuntu-27.04-Default-GCC-16">原文</a></p>
+</blockquote>
+<h2 id="无线通信动态"><a href="#无线通信动态" class="headerlink" title="无线通信动态"></a>无线通信动态</h2><h3 id="Wi-Fi-2027-展望：Wi-Fi-8-走向商用"><a href="#Wi-Fi-2027-展望：Wi-Fi-8-走向商用" class="headerlink" title="Wi-Fi 2027 展望：Wi-Fi 8 走向商用"></a>Wi-Fi 2027 展望：Wi-Fi 8 走向商用</h3><p>RCR Wireless 分析师文章展望 2027 年：Wi-Fi 8 逐步迈向商用现实，AI 开始影响下一代标准制定，后量子安全成为升级驱动力，文章还讨论了频谱之争。</p>
+<blockquote>
+<p>🔗 <a target="_blank" rel="noopener" href="https://rcrwireless.com/20261215/analyst-angle/wi-fi-in-2027-what-to-expect-in-the-year-ahead-analyst-angle">原文</a></p>
+</blockquote>
+<h3 id="vRAN-迎来转折：Samsung-推动-CPU-经济性"><a href="#vRAN-迎来转折：Samsung-推动-CPU-经济性" class="headerlink" title="vRAN 迎来转折：Samsung 推动 CPU 经济性"></a>vRAN 迎来转折：Samsung 推动 CPU 经济性</h3><p>Samsung 认为更快的 Intel 处理器终于让大规模 vRAN 部署具备商业可行性。Verizon 走通用服务器路线，KDDI 则采用新的混合设备方案。</p>
+<blockquote>
+<p>🔗 <a target="_blank" rel="noopener" href="https://rcrwireless.com/20261217/network-infrastructure/vran-has-its-moment-as-samsung-pushes-cpu-economics-with-verizon-kddi">原文</a></p>
+</blockquote>
+<h3 id="Ericsson：AI-RAN-已部署超-6-万个商用站点"><a href="#Ericsson：AI-RAN-已部署超-6-万个商用站点" class="headerlink" title="Ericsson：AI RAN 已部署超 6 万个商用站点"></a>Ericsson：AI RAN 已部署超 6 万个商用站点</h3><p>Ericsson 宣布其 AI RAN 软件已在超过 6 万个商用站点上线，运营商报告在现有 5G 网络上获得吞吐量与频谱效率提升。</p>
+<blockquote>
+<p>🔗 <a target="_blank" rel="noopener" href="https://rcrwireless.com/20261214/ai/ericsson-ai-ran-commercial-sites">原文</a></p>
+</blockquote>
+<h3 id="Amdocs-与-Nvidia-扩展网络运维-Agentic-AI"><a href="#Amdocs-与-Nvidia-扩展网络运维-Agentic-AI" class="headerlink" title="Amdocs 与 Nvidia 扩展网络运维 Agentic AI"></a>Amdocs 与 Nvidia 扩展网络运维 Agentic AI</h3><p>Amdocs 与 Nvidia 扩大合作，在 aOS 中构建面向电信行业专用 AI agent，用于网络运营场景。</p>
+<blockquote>
+<p>🔗 <a target="_blank" rel="noopener" href="https://rcrwireless.com/20261215/ai/amdocs-nvidia-agentic-ai-network-ops">原文</a></p>
+</blockquote>
+<h3 id="工业无线市场趋势报告"><a href="#工业无线市场趋势报告" class="headerlink" title="工业无线市场趋势报告"></a>工业无线市场趋势报告</h3><p>报告指出 AI 正给工业网络带来新压力：随着自主机器、摄像头与传感器在工厂、港口、仓库铺开，网络不再只是后台 IT 基础设施。</p>
+<blockquote>
+<p>🔗 <a target="_blank" rel="noopener" href="https://pages.rcrtech.com/industrial-wireless-market-pulse-report-2026">原文</a></p>
+</blockquote>
+<h2 id="WiFi-标准-技术"><a href="#WiFi-标准-技术" class="headerlink" title="WiFi 标准 &amp; 技术"></a>WiFi 标准 &amp; 技术</h2><p>本期该分类仅有一条与电商网站支付卡盗刷（web skimmer）攻击相关的安全报道，与 Wi-Fi 标准演进无直接关联，未达到收录标准，故本章节跳过。</p>
+<h2 id="芯片-硬件"><a href="#芯片-硬件" class="headerlink" title="芯片 &amp; 硬件"></a>芯片 &amp; 硬件</h2><h3 id="TSMC-A14-亮相-IEDM-2026"><a href="#TSMC-A14-亮相-IEDM-2026" class="headerlink" title="TSMC A14 亮相 IEDM 2026"></a>TSMC A14 亮相 IEDM 2026</h3><p>TSMC 在 IEDM 2026 的 late-news 论文中详解 A14，即面向 HPC、AI 加速器与移动 SoC 的 1.4nm 级 CMOS 平台，介绍第二代 nanosheet 晶体管与 NanoFlex Pro 标准单元架构等。</p>
+<blockquote>
+<p>🔗 <a target="_blank" rel="noopener" href="https://semiwiki.com/semiconductor-manufacturers/tsmc/377503-tsmcs-a14-at-iedm-2026-smaller-sram-and-finer-pitch-3d-integration/">原文</a></p>
+</blockquote>
+<h3 id="STMicro-借制造能力切入-AI-光互联"><a href="#STMicro-借制造能力切入-AI-光互联" class="headerlink" title="STMicro 借制造能力切入 AI 光互联"></a>STMicro 借制造能力切入 AI 光互联</h3><p>STMicroelectronics 通过收购 Almae 获得激光器能力，目标是扩大 InP 产能以满足超大规模数据中心需求，首个客户为 AWS。</p>
+<blockquote>
+<p>🔗 <a target="_blank" rel="noopener" href="https://www.eetimes.com/stmicro-hopes-its-manufacturing-expertise-will-unlock-optical-connectivity-for-ai/">原文</a></p>
+</blockquote>
+<h3 id="Nordic-为全产品线加入-NPU"><a href="#Nordic-为全产品线加入-NPU" class="headerlink" title="Nordic 为全产品线加入 NPU"></a>Nordic 为全产品线加入 NPU</h3><p>Nordic CEO 表示边缘 AI 将进入每一台设备，这家无线 MCU 厂商正在为其所有产品线增加 NPU 能力。</p>
+<blockquote>
+<p>🔗 <a target="_blank" rel="noopener" href="https://www.eetimes.com/nordic-plugs-into-edge-ai-silent-revolution/">原文</a></p>
+</blockquote>
+<h3 id="光互联规模化面临量产测试挑战"><a href="#光互联规模化面临量产测试挑战" class="headerlink" title="光互联规模化面临量产测试挑战"></a>光互联规模化面临量产测试挑战</h3><p>随着 AI 基础设施对加速器、内存与交换机之间带宽需求攀升，功耗约束日益突出，光学技术成为提升通信效率的方向，也带来规模化生产测试的新课题。</p>
+<blockquote>
+<p>🔗 <a target="_blank" rel="noopener" href="https://semiwiki.com/semiconductor-manufacturers/teradyne/375899-optical-testing-becomes-critical-to-scaling-ai-infrastructure/">原文</a></p>
+</blockquote>
+<h3 id="IEDM-2026：后摩尔时代的-AI-计算架构"><a href="#IEDM-2026：后摩尔时代的-AI-计算架构" class="headerlink" title="IEDM 2026：后摩尔时代的 AI 计算架构"></a>IEDM 2026：后摩尔时代的 AI 计算架构</h3><p>SemiWiki 综述 IEDM 2026 上关于 AI 计算新兴架构的讨论：在晶体管微缩红利趋缓的背景下，AI 正在重塑半导体演进方程。</p>
+<blockquote>
+<p>🔗 <a target="_blank" rel="noopener" href="https://semiwiki.com/semiconductor-manufacturers/intel/377698-beyond-moores-law-the-emerging-architecture-of-ai-computing-at-iedm-2026/">原文</a></p>
+</blockquote>
+<h2 id="路由器-OpenWrt"><a href="#路由器-OpenWrt" class="headerlink" title="路由器 &amp; OpenWrt"></a>路由器 &amp; OpenWrt</h2><h3 id="TP-Link-EAP225-v5-支持仍不完整"><a href="#TP-Link-EAP225-v5-支持仍不完整" class="headerlink" title="TP-Link EAP225 v5 支持仍不完整"></a>TP-Link EAP225 v5 支持仍不完整</h3><p>OpenWrt 文档更新指出，截至 2026 年 12 月 EAP225 v5 的支持仍属部分实现：Wi-Fi 射频尚未支持，第二个 CPU 核心不可用，因此目前无法在 OpenWrt 下作为无线 AP 使用；本次修订同时更正 TTL 电压为 2.5V。</p>
+<blockquote>
+<p>🔗 <a target="_blank" rel="noopener" href="https://openwrt.org/toh/tp-link/eap225?rev=1797608868&do=diff">原文</a></p>
+</blockquote>
+<h3 id="TP-Link-Omada-Fusion-2-5G-UN-V2-页面建设中"><a href="#TP-Link-Omada-Fusion-2-5G-UN-V2-页面建设中" class="headerlink" title="TP-Link Omada Fusion 2.5G (UN) V2 页面建设中"></a>TP-Link Omada Fusion 2.5G (UN) V2 页面建设中</h3><p>这是集成 Omada 控制器的有线网关&#x2F;路由器，基于 MediaTek MT7988A（Filogic 880），OpenWrt 设备页面尚在编写中。</p>
+<blockquote>
+<p>🔗 <a target="_blank" rel="noopener" href="https://openwrt.org/inbox/toh/tp-link/fusion_2.5_un_v2?rev=1797595955&do=diff">原文</a></p>
+</blockquote>
+<h3 id="WAVLINK-WL-WN531AX2-设备文档更新"><a href="#WAVLINK-WL-WN531AX2-设备文档更新" class="headerlink" title="WAVLINK WL-WN531AX2 设备文档更新"></a>WAVLINK WL-WN531AX2 设备文档更新</h3><p>WL-WN531AX2（Easy Mesh AX1800）为圆柱形双频 Wi-Fi 6 路由器，采用 MT7621AT SoC，4 根外置天线、5 个千兆口与 1 个 USB 3.0 口，OpenWrt 支持此前已合入，本次更新改动启动日志相关条目。</p>
+<blockquote>
+<p>🔗 <a target="_blank" rel="noopener" href="https://openwrt.org/toh/wavlink/wn531ax2?rev=1797593747&do=diff">原文</a></p>
+</blockquote>
+<h3 id="ath79-mikrotik-RB493G-initramfs-内核挂起"><a href="#ath79-mikrotik-RB493G-initramfs-内核挂起" class="headerlink" title="ath79&#x2F;mikrotik RB493G initramfs 内核挂起"></a>ath79&#x2F;mikrotik RB493G initramfs 内核挂起</h3><p>用户反馈旧版 ar71xx&#x2F;mikrotik 18.x、19.x 可用但存在分区布局变更导致的升级路径问题，而新的 ath79&#x2F;mikrotik 目标下 initramfs 内核出现挂起。</p>
+<blockquote>
+<p>🔗 <a target="_blank" rel="noopener" href="https://forum.openwrt.org/t/ath79-mikrotik-releases-for-rb493g-initramfs-kernel-hangs/256438">原文</a></p>
+</blockquote>
+<h3 id="用-collectd-mod-exec-记录自定义指标"><a href="#用-collectd-mod-exec-记录自定义指标" class="headerlink" title="用 collectd-mod-exec 记录自定义指标"></a>用 collectd-mod-exec 记录自定义指标</h3><p>论坛讨论在 x86 迷你主机（OpenWrt 25.12.5）上采集 NVMe 温度：collectd-mod-thermal 无对应项，用户希望借助 collectd-mod-exec 执行 nvme 命令实现自定义日志。</p>
+<blockquote>
+<p>🔗 <a target="_blank" rel="noopener" href="https://forum.openwrt.org/t/custom-logging-using-collectd-mod-exec/256445">原文</a></p>
+</blockquote>
+<h2 id="编辑小结"><a href="#编辑小结" class="headerlink" title="编辑小结"></a>编辑小结</h2><p>本期 OpenWrt 侧的信息量明显高于往年同期：MT7988A 平台（Omada Fusion 2.5G V2）已有设备页在建，MT7621 平台的老设备支持也在持续打磨，但 EAP225 v5 射频未通、RB493G initramfs 挂起等提示说明新目标移植仍需谨慎验证。无线行业的主线则是 AI 下沉：从 Ericsson 的 AI RAN 商用站点到 Nordic 全系加 NPU，AI 正从云端延伸到接入与终端侧。对想尝鲜 OpenWrt 的读者，建议优先选择已有完整硬件支持说明与启动日志记录的设备，并把固件版本与分区布局变更纳入升级检查项。</p>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>文章作者: </span><span class="post-copyright-info"><a href="https://linxuew.github.io">linxuew</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>文章链接: </span><span class="post-copyright-info"><a href="https://linxuew.github.io/2026/12/19/tech-digest/tech-digest-2026-12-19/">https://linxuew.github.io/2026/12/19/tech-digest/tech-digest-2026-12-19/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来自 <a href="https://linxuew.github.io" target="_blank">Lmiracle</a>！</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/%E6%8A%80%E6%9C%AF%E5%8A%A8%E6%80%81/">技术动态</a></div><div class="post_share"></div></div><nav class="pagination-post" id="pagination"><div class="next-post pull-full"><a href="/2026/12/17/tech-digest/tech-digest-2026-12-17/" title="无线与路由技术动态 2026-12-17"><div class="cover" style="background: var(--default-bg-color)"></div><div class="pagination-info"><div class="label">下一篇</div><div class="next_info">无线与路由技术动态 2026-12-17</div></div></a></div></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>相关推荐</span></div><div class="relatedPosts-list"><div><a href="/2026/03/24/tech-digest/tech-digest-2026-03-24/" title="无线与路由技术动态 2026-03-24"><div class="cover" style="background: var(--default-bg-color)"></div><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2026-03-24</div><div class="title">无线与路由技术动态 2026-03-24</div></div></a></div><div><a href="/2026/03/25/tech-digest/tech-digest-2026-03-25/" title="无线与路由技术动态 2026-03-25"><div class="cover" style="background: var(--default-bg-color)"></div><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2026-03-25</div><div class="title">无线与路由技术动态 2026-03-25</div></div></a></div><div><a href="/2026/03/26/tech-digest/tech-digest-2026-03-26/" title="无线与路由技术动态 2026-03-26"><div class="cover" style="background: var(--default-bg-color)"></div><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2026-03-26</div><div class="title">无线与路由技术动态 2026-03-26</div></div></a></div><div><a href="/2026/03/27/tech-digest/tech-digest-2026-03-27/" title="无线与路由技术动态 2026-03-27"><div class="cover" style="background: var(--default-bg-color)"></div><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2026-03-27</div><div class="title">无线与路由技术动态 2026-03-27</div></div></a></div><div><a href="/2026/03/28/tech-digest/tech-digest-2026-03-28/" title="无线与路由技术动态 2026-03-28"><div class="cover" style="background: var(--default-bg-color)"></div><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2026-03-28</div><div class="title">无线与路由技术动态 2026-03-28</div></div></a></div><div><a href="/2026/03/29/tech-digest/tech-digest-2026-03-29/" title="无线与路由技术动态 2026-03-29"><div class="cover" style="background: var(--default-bg-color)"></div><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2026-03-29</div><div class="title">无线与路由技术动态 2026-03-29</div></div></a></div></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info"><div class="is-center"><div class="avatar-img"><img src="/img/brand/avatar.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info__name">linxuew</div><div class="author-info__description">低头赶路，莫问前程！</div></div><div class="card-info-data site-data is-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">80</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">15</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">5</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/linxuew"><i class="fab fa-github"></i><span>GitHub</span></a><div class="card-info-social-icons is-center"><a class="social-icon" href="mailto:linxuew@gmail.com" target="_blank" title="Email"><i class="fas fa-envelope" style="color: #4a7dbe;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">This is my Blog</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%9C%AC%E6%9C%9F%E6%91%98%E8%A6%81"><span class="toc-number">1.</span> <span class="toc-text">本期摘要</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Linux-%E5%8A%A8%E6%80%81"><span class="toc-number">2.</span> <span class="toc-text">Linux 动态</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#BlueZ-2026-%E5%B9%B4%E5%BA%A6%E8%BF%9B%E5%B1%95"><span class="toc-number">2.1.</span> <span class="toc-text">BlueZ 2026 年度进展</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Systemd-v263-%E5%8F%91%E5%B8%83"><span class="toc-number">2.2.</span> <span class="toc-text">Systemd v263 发布</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#X-Org-Xservers-26-1-0-%E5%8F%91%E5%B8%83"><span class="toc-number">2.3.</span> <span class="toc-text">X.Org Xservers 26.1.0 发布</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%94%A8%E6%88%B7%E5%91%BD%E5%90%8D%E7%A9%BA%E9%97%B4%E4%B8%AD-FUSE-%E6%8C%82%E8%BD%BD%E7%9A%84%E9%9A%90%E6%82%A3"><span class="toc-number">2.4.</span> <span class="toc-text">用户命名空间中 FUSE 挂载的隐患</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Ubuntu-27-04-%E5%B0%86%E9%BB%98%E8%AE%A4%E9%87%87%E7%94%A8-GCC-16"><span class="toc-number">2.5.</span> <span class="toc-text">Ubuntu 27.04 将默认采用 GCC 16</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%97%A0%E7%BA%BF%E9%80%9A%E4%BF%A1%E5%8A%A8%E6%80%81"><span class="toc-number">3.</span> <span class="toc-text">无线通信动态</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#Wi-Fi-2027-%E5%B1%95%E6%9C%9B%EF%BC%9AWi-Fi-8-%E8%B5%B0%E5%90%91%E5%95%86%E7%94%A8"><span class="toc-number">3.1.</span> <span class="toc-text">Wi-Fi 2027 展望：Wi-Fi 8 走向商用</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#vRAN-%E8%BF%8E%E6%9D%A5%E8%BD%AC%E6%8A%98%EF%BC%9ASamsung-%E6%8E%A8%E5%8A%A8-CPU-%E7%BB%8F%E6%B5%8E%E6%80%A7"><span class="toc-number">3.2.</span> <span class="toc-text">vRAN 迎来转折：Samsung 推动 CPU 经济性</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Ericsson%EF%BC%9AAI-RAN-%E5%B7%B2%E9%83%A8%E7%BD%B2%E8%B6%85-6-%E4%B8%87%E4%B8%AA%E5%95%86%E7%94%A8%E7%AB%99%E7%82%B9"><span class="toc-number">3.3.</span> <span class="toc-text">Ericsson：AI RAN 已部署超 6 万个商用站点</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Amdocs-%E4%B8%8E-Nvidia-%E6%89%A9%E5%B1%95%E7%BD%91%E7%BB%9C%E8%BF%90%E7%BB%B4-Agentic-AI"><span class="toc-number">3.4.</span> <span class="toc-text">Amdocs 与 Nvidia 扩展网络运维 Agentic AI</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%B7%A5%E4%B8%9A%E6%97%A0%E7%BA%BF%E5%B8%82%E5%9C%BA%E8%B6%8B%E5%8A%BF%E6%8A%A5%E5%91%8A"><span class="toc-number">3.5.</span> <span class="toc-text">工业无线市场趋势报告</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#WiFi-%E6%A0%87%E5%87%86-%E6%8A%80%E6%9C%AF"><span class="toc-number">4.</span> <span class="toc-text">WiFi 标准 &amp; 技术</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%8A%AF%E7%89%87-%E7%A1%AC%E4%BB%B6"><span class="toc-number">5.</span> <span class="toc-text">芯片 &amp; 硬件</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#TSMC-A14-%E4%BA%AE%E7%9B%B8-IEDM-2026"><span class="toc-number">5.1.</span> <span class="toc-text">TSMC A14 亮相 IEDM 2026</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#STMicro-%E5%80%9F%E5%88%B6%E9%80%A0%E8%83%BD%E5%8A%9B%E5%88%87%E5%85%A5-AI-%E5%85%89%E4%BA%92%E8%81%94"><span class="toc-number">5.2.</span> <span class="toc-text">STMicro 借制造能力切入 AI 光互联</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Nordic-%E4%B8%BA%E5%85%A8%E4%BA%A7%E5%93%81%E7%BA%BF%E5%8A%A0%E5%85%A5-NPU"><span class="toc-number">5.3.</span> <span class="toc-text">Nordic 为全产品线加入 NPU</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%85%89%E4%BA%92%E8%81%94%E8%A7%84%E6%A8%A1%E5%8C%96%E9%9D%A2%E4%B8%B4%E9%87%8F%E4%BA%A7%E6%B5%8B%E8%AF%95%E6%8C%91%E6%88%98"><span class="toc-number">5.4.</span> <span class="toc-text">光互联规模化面临量产测试挑战</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#IEDM-2026%EF%BC%9A%E5%90%8E%E6%91%A9%E5%B0%94%E6%97%B6%E4%BB%A3%E7%9A%84-AI-%E8%AE%A1%E7%AE%97%E6%9E%B6%E6%9E%84"><span class="toc-number">5.5.</span> <span class="toc-text">IEDM 2026：后摩尔时代的 AI 计算架构</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%B7%AF%E7%94%B1%E5%99%A8-OpenWrt"><span class="toc-number">6.</span> <span class="toc-text">路由器 &amp; OpenWrt</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#TP-Link-EAP225-v5-%E6%94%AF%E6%8C%81%E4%BB%8D%E4%B8%8D%E5%AE%8C%E6%95%B4"><span class="toc-number">6.1.</span> <span class="toc-text">TP-Link EAP225 v5 支持仍不完整</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#TP-Link-Omada-Fusion-2-5G-UN-V2-%E9%A1%B5%E9%9D%A2%E5%BB%BA%E8%AE%BE%E4%B8%AD"><span class="toc-number">6.2.</span> <span class="toc-text">TP-Link Omada Fusion 2.5G (UN) V2 页面建设中</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#WAVLINK-WL-WN531AX2-%E8%AE%BE%E5%A4%87%E6%96%87%E6%A1%A3%E6%9B%B4%E6%96%B0"><span class="toc-number">6.3.</span> <span class="toc-text">WAVLINK WL-WN531AX2 设备文档更新</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#ath79-mikrotik-RB493G-initramfs-%E5%86%85%E6%A0%B8%E6%8C%82%E8%B5%B7"><span class="toc-number">6.4.</span> <span class="toc-text">ath79&#x2F;mikrotik RB493G initramfs 内核挂起</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%94%A8-collectd-mod-exec-%E8%AE%B0%E5%BD%95%E8%87%AA%E5%AE%9A%E4%B9%89%E6%8C%87%E6%A0%87"><span class="toc-number">6.5.</span> <span class="toc-text">用 collectd-mod-exec 记录自定义指标</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%BC%96%E8%BE%91%E5%B0%8F%E7%BB%93"><span class="toc-number">7.</span> <span class="toc-text">编辑小结</span></a></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/12/19/tech-digest/tech-digest-2026-12-19/" title="无线与路由技术动态 2026-12-19">无线与路由技术动态 2026-12-19</a><time datetime="2026-12-18T21:00:00.000Z" title="发表于 2026-12-19 06:00:00">2026-12-19</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/12/17/tech-digest/tech-digest-2026-12-17/" title="无线与路由技术动态 2026-12-17">无线与路由技术动态 2026-12-17</a><time datetime="2026-12-16T21:00:00.000Z" title="发表于 2026-12-17 06:00:00">2026-12-17</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/12/16/tech-digest/tech-digest-2026-12-16/" title="无线与路由技术动态 2026-12-16">无线与路由技术动态 2026-12-16</a><time datetime="2026-12-15T21:00:00.000Z" title="发表于 2026-12-16 06:00:00">2026-12-16</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/12/15/tech-digest/tech-digest-2026-12-15/" title="无线与路由技术动态 2026-12-15">无线与路由技术动态 2026-12-15</a><time datetime="2026-12-14T21:00:00.000Z" title="发表于 2026-12-15 06:00:00">2026-12-15</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/12/14/tech-digest/tech-digest-2026-12-14/" title="无线与路由技术动态 2026-12-14">无线与路由技术动态 2026-12-14</a><time datetime="2026-12-13T21:00:00.000Z" title="发表于 2026-12-14 06:00:00">2026-12-14</time></div></div></div></div></div></div></main><footer id="footer"><div id="footer-wrap"><div class="copyright">&copy;2024 - 2026 By linxuew</div><div class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly</a></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="浅色和深色模式转换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=4.13.0"></script><script src="/js/main.js?v=4.13.0"></script><script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.33/dist/fancybox/fancybox.umd.min.js"></script><div class="js-pjax"></div><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script></div></body></html>
