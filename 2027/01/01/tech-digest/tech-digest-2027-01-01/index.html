@@ -1,0 +1,202 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>无线与路由技术动态 2027-01-01 | Lmiracle</title><meta name="author" content="linxuew"><meta name="copyright" content="linxuew"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="本期摘要OpenWrt 社区在小型 flash 设备优化、新硬件适配与 WPA3 SAE 组选择上动作频繁；芯片方面，华为以 LogicFolding 三维集成切入后摩尔时代。 Linux 动态Niri 26.12 发布scrollable-tiling Wayland compositor niri 发布 26.12。新增创建快捷键的键绑定功能、远程访问支持，并改进了超宽屏显示器体验。  🔗">
+<meta property="og:type" content="article">
+<meta property="og:title" content="无线与路由技术动态 2027-01-01">
+<meta property="og:url" content="https://linxuew.github.io/2027/01/01/tech-digest/tech-digest-2027-01-01/index.html">
+<meta property="og:site_name" content="Lmiracle">
+<meta property="og:description" content="本期摘要OpenWrt 社区在小型 flash 设备优化、新硬件适配与 WPA3 SAE 组选择上动作频繁；芯片方面，华为以 LogicFolding 三维集成切入后摩尔时代。 Linux 动态Niri 26.12 发布scrollable-tiling Wayland compositor niri 发布 26.12。新增创建快捷键的键绑定功能、远程访问支持，并改进了超宽屏显示器体验。  🔗">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://linxuew.github.io/img/brand/avatar.png">
+<meta property="article:published_time" content="2026-12-31T21:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-31T21:11:25.940Z">
+<meta property="article:author" content="linxuew">
+<meta property="article:tag" content="技术动态">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://linxuew.github.io/img/brand/avatar.png"><link rel="shortcut icon" href="/img/brand/favicon.ico"><link rel="canonical" href="https://linxuew.github.io/2027/01/01/tech-digest/tech-digest-2027-01-01/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css?v=4.13.0"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.1/css/all.min.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.33/dist/fancybox/fancybox.min.css" media="print" onload="this.media='all'"><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: undefined,
+  translate: undefined,
+  noticeOutdate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false},
+  copy: {
+    success: '复制成功',
+    error: '复制错误',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'fancybox',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.11.1/dist/infinitegrid.min.js',
+    buttonText: '加载更多'
+  },
+  isPhotoFigcaption: false,
+  islazyload: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: true,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: '无线与路由技术动态 2027-01-01',
+  isPost: true,
+  isHome: false,
+  isHighlightShrink: false,
+  isToc: true,
+  postUpdate: '2027-01-01 06:11:25'
+}</script><script>(win=>{
+      win.saveToLocal = {
+        set: (key, value, ttl) => {
+          if (ttl === 0) return
+          const now = Date.now()
+          const expiry = now + ttl * 86400000
+          const item = {
+            value,
+            expiry
+          }
+          localStorage.setItem(key, JSON.stringify(item))
+        },
+      
+        get: key => {
+          const itemStr = localStorage.getItem(key)
+      
+          if (!itemStr) {
+            return undefined
+          }
+          const item = JSON.parse(itemStr)
+          const now = Date.now()
+      
+          if (now > item.expiry) {
+            localStorage.removeItem(key)
+            return undefined
+          }
+          return item.value
+        }
+      }
+    
+      win.getScript = (url, attr = {}) => new Promise((resolve, reject) => {
+        const script = document.createElement('script')
+        script.src = url
+        script.async = true
+        script.onerror = reject
+        script.onload = script.onreadystatechange = function() {
+          const loadState = this.readyState
+          if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
+          script.onload = script.onreadystatechange = null
+          resolve()
+        }
+
+        Object.keys(attr).forEach(key => {
+          script.setAttribute(key, attr[key])
+        })
+
+        document.head.appendChild(script)
+      })
+    
+      win.getCSS = (url, id = false) => new Promise((resolve, reject) => {
+        const link = document.createElement('link')
+        link.rel = 'stylesheet'
+        link.href = url
+        if (id) link.id = id
+        link.onerror = reject
+        link.onload = link.onreadystatechange = function() {
+          const loadState = this.readyState
+          if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
+          link.onload = link.onreadystatechange = null
+          resolve()
+        }
+        document.head.appendChild(link)
+      })
+    
+      win.activateDarkMode = () => {
+        document.documentElement.setAttribute('data-theme', 'dark')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0d0d0d')
+        }
+      }
+      win.activateLightMode = () => {
+        document.documentElement.setAttribute('data-theme', 'light')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#ffffff')
+        }
+      }
+      const t = saveToLocal.get('theme')
+    
+        if (t === 'dark') activateDarkMode()
+        else if (t === 'light') activateLightMode()
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        if (asideStatus === 'hide') {
+          document.documentElement.classList.add('hide-aside')
+        } else {
+          document.documentElement.classList.remove('hide-aside')
+        }
+      }
+    
+      const detectApple = () => {
+        if(/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)){
+          document.documentElement.classList.add('apple')
+        }
+      }
+      detectApple()
+    })(window)</script><link rel="icon" type="image/svg+xml" sizes="any" href="/img/brand/favicon.svg"><link rel="apple-touch-icon" sizes="180x180" href="/img/brand/apple-touch-icon.png"><meta name="generator" content="Hexo 7.1.1"></head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img is-center"><img src="/img/brand/avatar.png" onerror="onerror=null;src='/img/friend_404.gif'" alt="avatar"/></div><div class="sidebar-site-data site-data is-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">93</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">15</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">5</div></a></div><hr class="custom-hr"/><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> Archives</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> Tags</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> Categories</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> About</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header"><nav id="nav"><span id="blog-info"><a href="/" title="Lmiracle"><span class="site-name">Lmiracle</span></a></span><div id="menus"><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> Archives</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> Tags</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> Categories</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> About</span></a></div></div><div id="toggle-menu"><a class="site-page" href="javascript:void(0);"><i class="fas fa-bars fa-fw"></i></a></div></div></nav><div id="post-info"><h1 class="post-title">无线与路由技术动态 2027-01-01</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2026-12-31T21:00:00.000Z" title="发表于 2027-01-01 06:00:00">2027-01-01</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2026-12-31T21:11:25.940Z" title="更新于 2027-01-01 06:11:25">2027-01-01</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/%E6%8A%80%E6%9C%AF%E5%8A%A8%E6%80%81/">技术动态</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title="无线与路由技术动态 2027-01-01"><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">阅读量:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="post-content" id="article-container"><h2 id="本期摘要"><a href="#本期摘要" class="headerlink" title="本期摘要"></a>本期摘要</h2><p>OpenWrt 社区在小型 flash 设备优化、新硬件适配与 WPA3 SAE 组选择上动作频繁；芯片方面，华为以 LogicFolding 三维集成切入后摩尔时代。</p>
+<h2 id="Linux-动态"><a href="#Linux-动态" class="headerlink" title="Linux 动态"></a>Linux 动态</h2><h3 id="Niri-26-12-发布"><a href="#Niri-26-12-发布" class="headerlink" title="Niri 26.12 发布"></a>Niri 26.12 发布</h3><p>scrollable-tiling Wayland compositor niri 发布 26.12。新增创建快捷键的键绑定功能、远程访问支持，并改进了超宽屏显示器体验。</p>
+<blockquote>
+<p>🔗 <a target="_blank" rel="noopener" href="https://lwn.net/Articles/1117144/">原文</a></p>
+</blockquote>
+<h3 id="周四安全更新汇总"><a href="#周四安全更新汇总" class="headerlink" title="周四安全更新汇总"></a>周四安全更新汇总</h3><p>Debian 修复了 kernel、wpa、activemq、imagemagick 等包的安全问题，Fedora 则更新了 nginx-mod-modsecurity、podman-tui 等组件。与无线路由密切相关的 wpa 更新值得关注。</p>
+<blockquote>
+<p>🔗 <a target="_blank" rel="noopener" href="https://lwn.net/Articles/1117143/">原文</a></p>
+</blockquote>
+<h3 id="Intel-Arc-B580-Battlemage-一年来-Linux-性能提升-55"><a href="#Intel-Arc-B580-Battlemage-一年来-Linux-性能提升-55" class="headerlink" title="Intel Arc B580 Battlemage 一年来 Linux 性能提升 55%"></a>Intel Arc B580 Battlemage 一年来 Linux 性能提升 55%</h3><p>得益于 Mesa 26.3 默认启用 Intel Jay 编译器，Arc B580 在 Linux 下的性能较去年同期显著改善。该文为年终对比测试，反映开源图形栈的持续优化。</p>
+<blockquote>
+<p>🔗 <a target="_blank" rel="noopener" href="https://www.phoronix.com/review/intel-arc-battlemage-linux-2026">原文</a></p>
+</blockquote>
+<h2 id="WiFi-标准-技术"><a href="#WiFi-标准-技术" class="headerlink" title="WiFi 标准 &amp; 技术"></a>WiFi 标准 &amp; 技术</h2><h3 id="WPA3-SAE-组选择与状态信息讨论"><a href="#WPA3-SAE-组选择与状态信息讨论" class="headerlink" title="WPA3 SAE 组选择与状态信息讨论"></a>WPA3 SAE 组选择与状态信息讨论</h3><p>论坛用户指出 256bit ECC 因安全顾虑逐渐被淘汰，而 WPA3 默认使用 SAE group 19；通过 UCI 自定义 hostapd 仅启用 group 21（512bit ECC）已在多设备测试成功。社区希望原生支持该配置。</p>
+<blockquote>
+<p>🔗 <a target="_blank" rel="noopener" href="https://forum.openwrt.org/t/wpa3-sae-groups-selection-status-information/256942">原文</a></p>
+</blockquote>
+<h2 id="芯片-硬件"><a href="#芯片-硬件" class="headerlink" title="芯片 &amp; 硬件"></a>芯片 &amp; 硬件</h2><h3 id="Huawei-推出-LogicFolding-三维集成技术"><a href="#Huawei-推出-LogicFolding-三维集成技术" class="headerlink" title="Huawei 推出 LogicFolding 三维集成技术"></a>Huawei 推出 LogicFolding 三维集成技术</h3><p>华为 Kirin 9050 Pro 搭载 LogicFolding，一种三维半导体集成方案，旨在突破平面缩放的限制。HiSilicon 通过提升集成密度而非单纯依赖晶体管微缩小尺寸来延续性能提升。</p>
+<blockquote>
+<p>🔗 <a target="_blank" rel="noopener" href="https://semiwiki.com/semiconductor-manufacturers/378027-beyond-moores-law-huaweis-three-dimensional-logicfolding-technology/">原文</a></p>
+</blockquote>
+<h3 id="Synopsys-TCAD-Sentaurus-II：设计空间探索"><a href="#Synopsys-TCAD-Sentaurus-II：设计空间探索" class="headerlink" title="Synopsys TCAD Sentaurus II：设计空间探索"></a>Synopsys TCAD Sentaurus II：设计空间探索</h3><p>文章介绍 Synopsys 将物理仿真、AI 驱动探索与智能工作流整合到 TCAD Sentaurus II 中，以应对先进封装与复杂架构下的器件设计挑战。</p>
+<blockquote>
+<p>🔗 <a target="_blank" rel="noopener" href="https://semiwiki.com/artificial-intelligence/378078-a-bigger-design-space-is-only-as-valuable-as-your-ability-to-explore-it/">原文</a></p>
+</blockquote>
+<h2 id="路由器-OpenWrt"><a href="#路由器-OpenWrt" class="headerlink" title="路由器 &amp; OpenWrt"></a>路由器 &amp; OpenWrt</h2><h3 id="节省固件空间与-RAM-指南更新"><a href="#节省固件空间与-RAM-指南更新" class="headerlink" title="节省固件空间与 RAM 指南更新"></a>节省固件空间与 RAM 指南更新</h3><p>文档新增“Size-Reduction Pull Requests”章节，说明 4MB flash 设备空间紧张时，可通过剔除不需要的软件包在本地编译时减小固件体积。</p>
+<blockquote>
+<p>🔗 <a target="_blank" rel="noopener" href="https://openwrt.org/docs/guide-user/additional-software/saving_space?rev=1798749343&do=diff">原文</a></p>
+</blockquote>
+<h3 id="京东云-Wireless-Cube-BE6500-请求官方支持"><a href="#京东云-Wireless-Cube-BE6500-请求官方支持" class="headerlink" title="京东云 Wireless Cube BE6500 请求官方支持"></a>京东云 Wireless Cube BE6500 请求官方支持</h3><p>用户提议为京东云 Wireless Cube BE6500（RE-CS-06，国内称“赵云”）增加 OpenWrt 官方支持。硬件基于 Qualcomm IPQ5322 SoC，目前处于征集开发者兴趣阶段。</p>
+<blockquote>
+<p>🔗 <a target="_blank" rel="noopener" href="https://forum.openwrt.org/t/adding-openwrt-support-for-jdcloud-wireless-cube-be6500-re-cs-06-qualcomm-ipq5322/256940">原文</a></p>
+</blockquote>
+<h3 id="Xiaomi-AX3000T-新增官方固件版本记录"><a href="#Xiaomi-AX3000T-新增官方固件版本记录" class="headerlink" title="Xiaomi AX3000T 新增官方固件版本记录"></a>Xiaomi AX3000T 新增官方固件版本记录</h3><p>设备页面新增 stock firmware 1.0.111 (INT) 与 1.0.108 (CN) 版本信息。文档同时提醒新型号 RD03v2 已发布，刷机前需核对硬件类型，建议使用 OpenWrt 25.12。</p>
+<blockquote>
+<p>🔗 <a target="_blank" rel="noopener" href="https://openwrt.org/toh/xiaomi/ax3000t?rev=1798727403&do=diff">原文</a></p>
+</blockquote>
+<h3 id="LigoWave-LGO2AGN-照片页更新"><a href="#LigoWave-LGO2AGN-照片页更新" class="headerlink" title="LigoWave LGO2AGN 照片页更新"></a>LigoWave LGO2AGN 照片页更新</h3><p>LGO2AGN 亦以 Titan Wireless TW-266-2 等名称销售，是双射频无线板卡，配 Intel IXP42x 处理器、双以太网口与两个 mini-PCI 插槽。WiKi 页面补充了设备照片。</p>
+<blockquote>
+<p>🔗 <a target="_blank" rel="noopener" href="https://openwrt.org/toh/ligowave/lgo2agn?rev=1798743142&do=diff">原文</a></p>
+</blockquote>
+<h3 id="SnapGear-SG580-已知问题更新"><a href="#SnapGear-SG580-已知问题更新" class="headerlink" title="SnapGear SG580 已知问题更新"></a>SnapGear SG580 已知问题更新</h3><p>SG580 为 Intel IXP425 VPN 路由器，带 4 口 10&#x2F;100 LAN 交换、1 个 WAN 口和 SafeNet SafeXcel-1741 加密芯片。页面补充了已知问题说明。</p>
+<blockquote>
+<p>🔗 <a target="_blank" rel="noopener" href="https://openwrt.org/toh/snapgear/sg580?rev=1798735246&do=diff">原文</a></p>
+</blockquote>
+<h2 id="编辑小结"><a href="#编辑小结" class="headerlink" title="编辑小结"></a>编辑小结</h2><p>设备支持层面，京东云 BE6500 这类基于 IPQ5322 的新品正进入社区评估，能否进入主线仍取决于开发者投入。固件瘦身文档的更新提醒我们，4MB flash 老设备仍是 OpenWrt 生态的现实约束。安全方面，WPA3 SAE 逐步放弃 256bit ECC 组、以及 wpa 包的更新，建议运营者提前规划配置。对普通用户而言，刷机前核对硬件版本仍是避免变砖的第一原则。</p>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>文章作者: </span><span class="post-copyright-info"><a href="https://linxuew.github.io">linxuew</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>文章链接: </span><span class="post-copyright-info"><a href="https://linxuew.github.io/2027/01/01/tech-digest/tech-digest-2027-01-01/">https://linxuew.github.io/2027/01/01/tech-digest/tech-digest-2027-01-01/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来自 <a href="https://linxuew.github.io" target="_blank">Lmiracle</a>！</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/%E6%8A%80%E6%9C%AF%E5%8A%A8%E6%80%81/">技术动态</a></div><div class="post_share"></div></div><nav class="pagination-post" id="pagination"><div class="next-post pull-full"><a href="/2026/12/31/tech-digest/tech-digest-2026-12-31/" title="无线与路由技术动态 2026-12-31"><div class="cover" style="background: var(--default-bg-color)"></div><div class="pagination-info"><div class="label">下一篇</div><div class="next_info">无线与路由技术动态 2026-12-31</div></div></a></div></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>相关推荐</span></div><div class="relatedPosts-list"><div><a href="/2026/03/24/tech-digest/tech-digest-2026-03-24/" title="无线与路由技术动态 2026-03-24"><div class="cover" style="background: var(--default-bg-color)"></div><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2026-03-24</div><div class="title">无线与路由技术动态 2026-03-24</div></div></a></div><div><a href="/2026/03/25/tech-digest/tech-digest-2026-03-25/" title="无线与路由技术动态 2026-03-25"><div class="cover" style="background: var(--default-bg-color)"></div><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2026-03-25</div><div class="title">无线与路由技术动态 2026-03-25</div></div></a></div><div><a href="/2026/03/26/tech-digest/tech-digest-2026-03-26/" title="无线与路由技术动态 2026-03-26"><div class="cover" style="background: var(--default-bg-color)"></div><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2026-03-26</div><div class="title">无线与路由技术动态 2026-03-26</div></div></a></div><div><a href="/2026/03/27/tech-digest/tech-digest-2026-03-27/" title="无线与路由技术动态 2026-03-27"><div class="cover" style="background: var(--default-bg-color)"></div><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2026-03-27</div><div class="title">无线与路由技术动态 2026-03-27</div></div></a></div><div><a href="/2026/03/29/tech-digest/tech-digest-2026-03-29/" title="无线与路由技术动态 2026-03-29"><div class="cover" style="background: var(--default-bg-color)"></div><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2026-03-29</div><div class="title">无线与路由技术动态 2026-03-29</div></div></a></div><div><a href="/2026/03/28/tech-digest/tech-digest-2026-03-28/" title="无线与路由技术动态 2026-03-28"><div class="cover" style="background: var(--default-bg-color)"></div><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2026-03-28</div><div class="title">无线与路由技术动态 2026-03-28</div></div></a></div></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info"><div class="is-center"><div class="avatar-img"><img src="/img/brand/avatar.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info__name">linxuew</div><div class="author-info__description">低头赶路，莫问前程！</div></div><div class="card-info-data site-data is-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">93</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">15</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">5</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/linxuew"><i class="fab fa-github"></i><span>GitHub</span></a><div class="card-info-social-icons is-center"><a class="social-icon" href="mailto:linxuew@gmail.com" target="_blank" title="Email"><i class="fas fa-envelope" style="color: #4a7dbe;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">This is my Blog</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%9C%AC%E6%9C%9F%E6%91%98%E8%A6%81"><span class="toc-number">1.</span> <span class="toc-text">本期摘要</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Linux-%E5%8A%A8%E6%80%81"><span class="toc-number">2.</span> <span class="toc-text">Linux 动态</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#Niri-26-12-%E5%8F%91%E5%B8%83"><span class="toc-number">2.1.</span> <span class="toc-text">Niri 26.12 发布</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%91%A8%E5%9B%9B%E5%AE%89%E5%85%A8%E6%9B%B4%E6%96%B0%E6%B1%87%E6%80%BB"><span class="toc-number">2.2.</span> <span class="toc-text">周四安全更新汇总</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Intel-Arc-B580-Battlemage-%E4%B8%80%E5%B9%B4%E6%9D%A5-Linux-%E6%80%A7%E8%83%BD%E6%8F%90%E5%8D%87-55"><span class="toc-number">2.3.</span> <span class="toc-text">Intel Arc B580 Battlemage 一年来 Linux 性能提升 55%</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#WiFi-%E6%A0%87%E5%87%86-%E6%8A%80%E6%9C%AF"><span class="toc-number">3.</span> <span class="toc-text">WiFi 标准 &amp; 技术</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#WPA3-SAE-%E7%BB%84%E9%80%89%E6%8B%A9%E4%B8%8E%E7%8A%B6%E6%80%81%E4%BF%A1%E6%81%AF%E8%AE%A8%E8%AE%BA"><span class="toc-number">3.1.</span> <span class="toc-text">WPA3 SAE 组选择与状态信息讨论</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%8A%AF%E7%89%87-%E7%A1%AC%E4%BB%B6"><span class="toc-number">4.</span> <span class="toc-text">芯片 &amp; 硬件</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#Huawei-%E6%8E%A8%E5%87%BA-LogicFolding-%E4%B8%89%E7%BB%B4%E9%9B%86%E6%88%90%E6%8A%80%E6%9C%AF"><span class="toc-number">4.1.</span> <span class="toc-text">Huawei 推出 LogicFolding 三维集成技术</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Synopsys-TCAD-Sentaurus-II%EF%BC%9A%E8%AE%BE%E8%AE%A1%E7%A9%BA%E9%97%B4%E6%8E%A2%E7%B4%A2"><span class="toc-number">4.2.</span> <span class="toc-text">Synopsys TCAD Sentaurus II：设计空间探索</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%B7%AF%E7%94%B1%E5%99%A8-OpenWrt"><span class="toc-number">5.</span> <span class="toc-text">路由器 &amp; OpenWrt</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E8%8A%82%E7%9C%81%E5%9B%BA%E4%BB%B6%E7%A9%BA%E9%97%B4%E4%B8%8E-RAM-%E6%8C%87%E5%8D%97%E6%9B%B4%E6%96%B0"><span class="toc-number">5.1.</span> <span class="toc-text">节省固件空间与 RAM 指南更新</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%BA%AC%E4%B8%9C%E4%BA%91-Wireless-Cube-BE6500-%E8%AF%B7%E6%B1%82%E5%AE%98%E6%96%B9%E6%94%AF%E6%8C%81"><span class="toc-number">5.2.</span> <span class="toc-text">京东云 Wireless Cube BE6500 请求官方支持</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Xiaomi-AX3000T-%E6%96%B0%E5%A2%9E%E5%AE%98%E6%96%B9%E5%9B%BA%E4%BB%B6%E7%89%88%E6%9C%AC%E8%AE%B0%E5%BD%95"><span class="toc-number">5.3.</span> <span class="toc-text">Xiaomi AX3000T 新增官方固件版本记录</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#LigoWave-LGO2AGN-%E7%85%A7%E7%89%87%E9%A1%B5%E6%9B%B4%E6%96%B0"><span class="toc-number">5.4.</span> <span class="toc-text">LigoWave LGO2AGN 照片页更新</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#SnapGear-SG580-%E5%B7%B2%E7%9F%A5%E9%97%AE%E9%A2%98%E6%9B%B4%E6%96%B0"><span class="toc-number">5.5.</span> <span class="toc-text">SnapGear SG580 已知问题更新</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%BC%96%E8%BE%91%E5%B0%8F%E7%BB%93"><span class="toc-number">6.</span> <span class="toc-text">编辑小结</span></a></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2027/01/01/tech-digest/tech-digest-2027-01-01/" title="无线与路由技术动态 2027-01-01">无线与路由技术动态 2027-01-01</a><time datetime="2026-12-31T21:00:00.000Z" title="发表于 2027-01-01 06:00:00">2027-01-01</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/12/31/tech-digest/tech-digest-2026-12-31/" title="无线与路由技术动态 2026-12-31">无线与路由技术动态 2026-12-31</a><time datetime="2026-12-30T21:00:00.000Z" title="发表于 2026-12-31 06:00:00">2026-12-31</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/12/30/tech-digest/tech-digest-2026-12-30/" title="无线与路由技术动态 2026-12-30">无线与路由技术动态 2026-12-30</a><time datetime="2026-12-29T21:00:00.000Z" title="发表于 2026-12-30 06:00:00">2026-12-30</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/12/29/tech-digest/tech-digest-2026-12-29/" title="无线与路由技术动态 2026-12-29">无线与路由技术动态 2026-12-29</a><time datetime="2026-12-28T21:00:00.000Z" title="发表于 2026-12-29 06:00:00">2026-12-29</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/12/28/tech-digest/tech-digest-2026-12-28/" title="无线与路由技术动态 2026-12-28">无线与路由技术动态 2026-12-28</a><time datetime="2026-12-27T21:00:00.000Z" title="发表于 2026-12-28 06:00:00">2026-12-28</time></div></div></div></div></div></div></main><footer id="footer"><div id="footer-wrap"><div class="copyright">&copy;2024 - 2027 By linxuew</div><div class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly</a></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="浅色和深色模式转换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=4.13.0"></script><script src="/js/main.js?v=4.13.0"></script><script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.33/dist/fancybox/fancybox.umd.min.js"></script><div class="js-pjax"></div><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script></div></body></html>
